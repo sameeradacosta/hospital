@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Emergency</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">🚑 Emergency</div>
+
+<div class="container">
+
+  <!-- MAIN EMERGENCY CARD -->
+  <div class="card">
+    <h3>Immediate Assistance</h3>
+    <p class="muted">24/7 emergency medical support</p>
+
+    <!-- CALL BUTTON -->
+    <a href="tel:108" class="emergency-btn call">
+      📞 Call Emergency (108)
+    </a>
+
+    <!-- CHAT BUTTON -->
+    <button class="emergency-btn chat" onclick="openChat()">
+      💬 Chat with Helpdesk
+    </button>
+  </div>
+
+  <!-- INFO CARD -->
+  <div class="card">
+    <h3>When to use Emergency</h3>
+    <p>• Chest pain or breathing difficulty</p>
+    <p>• Severe injury or bleeding</p>
+    <p>• Sudden unconsciousness</p>
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="emergency.html"><strong>🚑</strong>Emergency</a>
+</div>
+
+<script>
+  function openChat() {
+    alert("Connecting you to emergency helpdesk...");
+  }
+</script>
+
+</body>
+</html>

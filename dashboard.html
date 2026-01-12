@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">Dashboard</div>
+
+<div class="container">
+
+  <!-- USER SUMMARY -->
+  <div class="card">
+    <h3>Hello, Patient 👋</h3>
+    <p>Here’s a quick overview of your health activities.</p>
+  </div>
+
+  <!-- UPCOMING APPOINTMENTS -->
+  <div class="card">
+    <h3>Upcoming Appointments</h3>
+    <div id="appointmentDetails">
+      <p class="muted">No upcoming bookings</p>
+    </div>
+  </div>
+
+  <!-- MAIN ACTIONS -->
+  <div class="card">
+    <h3>What would you like to do?</h3>
+
+    <button onclick="location.href='appointment.html'">
+      📅 Book Appointment
+    </button>
+
+    <button class="secondary" onclick="location.href='reports.html'">
+      📄 View Medical Reports
+    </button>
+
+    <button class="secondary" onclick="location.href='emergency.html'">
+      🚑 Emergency Support
+    </button>
+  </div>
+
+  <!-- REMINDERS -->
+  <div class="card">
+    <h3>Reminders</h3>
+    <p>💊 Take BP medicine at 8:00 PM</p>
+    <p>📅 Follow-up visit in 7 days</p>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="appointment.html"><strong>📅</strong>Book</a>
+  <a href="reports.html"><strong>📄</strong>Reports</a>
+</div>
+
+<script>
+  const appointmentDetails = document.getElementById("appointmentDetails");
+
+  function renderAppointments() {
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    appointmentDetails.innerHTML = "";
+
+    if (appointments.length === 0) {
+      appointmentDetails.innerHTML =
+        `<p class="muted">No upcoming bookings</p>`;
+      return;
+    }
+
+    // 🔹 Latest appointment first
+    appointments.slice().reverse().forEach((app, index) => {
+      const realIndex = appointments.length - 1 - index;
+
+      const div = document.createElement("div");
+      div.className = "appointment-item";
+      div.innerHTML = `
+        <p><strong>${app.doctor}</strong></p>
+        <p>${app.date} • ${app.time}</p>
+
+        <div class="appointment-actions">
+          <span class="tag">Confirmed</span>
+          <button class="cancel-btn" onclick="cancelAppointment(${realIndex})">
+            ❌ Cancel
+          </button>
+        </div>
+      `;
+
+      appointmentDetails.appendChild(div);
+    });
+  }
+
+  function cancelAppointment(index) {
+    if (!confirm("Are you sure you want to cancel this appointment?")) return;
+
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+    appointments.splice(index, 1);
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    renderAppointments();
+  }
+
+  // Initial load
+  renderAppointments();
+</script>
+
+</body>
+</html>

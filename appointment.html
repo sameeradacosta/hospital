@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Book Appointment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">📅 Book Appointment</div>
+
+<div class="container">
+  <div class="card">
+    <h3>Schedule Your Visit</h3>
+    <p class="muted">Choose doctor, date & time</p>
+
+    <!-- Doctor search / select -->
+    <input
+      type="text"
+      id="doctorInput"
+      placeholder="Select doctor or department"
+      autocomplete="off"
+    >
+
+    <!-- Dropdown list -->
+    <ul id="doctorList" class="doctor-list"></ul>
+
+    <!-- Date & time -->
+    <input type="date" id="date">
+    <input type="time" id="time">
+
+    <button onclick="confirmBooking()">Confirm Booking</button>
+  </div>
+
+  <!-- BACK BUTTON -->
+  <button class="secondary" onclick="history.back()">⬅ Back</button>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>📋</strong>Home</a>
+  <a href="appointment.html"><strong>📅</strong>Book</a>
+</div>
+
+<script>
+  const doctors = [
+    { name: "Nahali Naik", type: "Cardiology" },
+    { name: "Ravi Desai", type: "Neurology" },
+    { name: "Meera Sharma", type: "Dermatology" },
+    { name: "Arjun Patel", type: "Orthopedics" },
+    { name: "Sanya Kapoor", type: "Pediatrics" },
+    { name: "Rajesh Iyer", type: "General Physician" }
+  ];
+
+  const doctorInput = document.getElementById("doctorInput");
+  const doctorList = document.getElementById("doctorList");
+
+  // 🔹 Show all doctors on focus
+  doctorInput.addEventListener("focus", () => showDoctors(doctors));
+
+  // 🔹 Filter as user types
+  doctorInput.addEventListener("input", () => {
+    const value = doctorInput.value.toLowerCase();
+    const filtered = doctors.filter(doc =>
+      doc.name.toLowerCase().includes(value) ||
+      doc.type.toLowerCase().includes(value)
+    );
+    showDoctors(filtered);
+  });
+
+  function showDoctors(list) {
+    doctorList.innerHTML = "";
+    if (list.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "No doctors found";
+      li.style.color = "#777";
+      doctorList.appendChild(li);
+      return;
+    }
+
+    list.forEach(doc => {
+      const li = document.createElement("li");
+      li.innerHTML = `<strong>${doc.name}</strong> <span>${doc.type}</span>`;
+      li.onclick = () => {
+        doctorInput.value = `${doc.name} — ${doc.type}`;
+        doctorList.innerHTML = "";
+      };
+      doctorList.appendChild(li);
+    });
+  }
+
+  // 🔹 Close dropdown on outside click
+  document.addEventListener("click", e => {
+    if (!doctorInput.contains(e.target) && !doctorList.contains(e.target)) {
+      doctorList.innerHTML = "";
+    }
+  });
+
+  function confirmBooking() {
+    const doctor = doctorInput.value;
+    const date = document.getElementById("date").value;
+    const time = document.getElementById("time").value;
+
+    if (!doctor || !date || !time) {
+      alert("Please fill all details");
+      return;
+    }
+
+    let appointments = JSON.parse(localStorage.getItem("appointments")) || [];
+
+    // 🔹 Check if this doctor is already booked at the same date & time
+    const slotTaken = appointments.some(
+      app => app.doctor === doctor && app.date === date && app.time === time
+    );
+
+    if (slotTaken) {
+      alert("⛔ This doctor is already booked at this time. Please choose another slot.");
+      return;
+    }
+
+    // 🔹 Save appointment
+    appointments.push({ doctor, date, time });
+    localStorage.setItem("appointments", JSON.stringify(appointments));
+
+    // 🔹 Save last booking for confirmation page
+    localStorage.setItem("lastBooking", JSON.stringify({ doctor, date, time }));
+
+    // 🔹 Go to confirmation page
+    window.location.href = "confirmation.html";
+  }
+</script>
+
+</body>
+</html>

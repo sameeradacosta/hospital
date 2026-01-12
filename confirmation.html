@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Booking Confirmed</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">Appointment Status</div>
+
+<div class="container">
+  <div class="card success-card">
+
+    <div class="success-icon">✔</div>
+
+    <h3>Booking Confirmed!</h3>
+    <p class="success-text">Your appointment has been successfully booked.</p>
+
+    <div class="details-box">
+      <p><strong>Doctor:</strong> <span id="doctor">—</span></p>
+      <p><strong>Date:</strong> <span id="date">—</span></p>
+      <p><strong>Time:</strong> <span id="time">—</span></p>
+    </div>
+
+    <button onclick="location.href='dashboard.html'">
+      Go to Dashboard
+    </button>
+
+    <button class="secondary" onclick="location.href='appointment.html'">
+      Book Another Appointment
+    </button>
+
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <a href="dashboard.html"><strong>🏠</strong>Home</a>
+  <a href="appointment.html"><strong>📅</strong>Book</a>
+</div>
+
+<script>
+  // ✅ Read LAST booking only
+  const booking = JSON.parse(localStorage.getItem("lastBooking"));
+
+  if (booking) {
+    document.getElementById("doctor").innerText = booking.doctor;
+    document.getElementById("date").innerText = booking.date;
+    document.getElementById("time").innerText = booking.time;
+  } else {
+    document.querySelector(".success-text").innerText =
+      "No recent booking found.";
+  }
+</script>
+
+</body>
+</html>
